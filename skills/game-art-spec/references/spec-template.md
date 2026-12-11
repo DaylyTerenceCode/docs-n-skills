@@ -5,6 +5,7 @@ Use this structure when writing the finalized `ART_ASSET_SPEC.md`. Omit only sec
 ```markdown
 # Art & Asset Spec — <Project Name>
 
+- **Source Creative Brief**: `docs/GAME_BRIEF.md` *(or N/A if skipped)*
 - **Granularity Tier**: `Lite` | `Standard` | `Production`
 - **Rendering Paradigm**: <e.g., 2D Stylized Vector / 2D Pixel Art / 3D Low-Poly Toon>
 - **Asset Sourcing Path**: `Path A` | `Path B` | `Path C`

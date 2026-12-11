@@ -6,8 +6,9 @@
 
 ```mermaid
 flowchart LR
-    S1["Step 1: 極簡灰盒 Prototype<br/>(驗證核心玩法)"] --> S2["Step 2: 鎖定 Art & Asset Spec<br/>(Skill: game-art-spec)"]
-    S2 --> S3["Step 3: 遊戲化 The Main Flow<br/>(grill -> spec -> tickets)"]
+    S1["Step 1: 極簡灰盒 Prototype<br/>(驗證核心玩法)"] --> S2A["Step 2a: 鎖定 Game Creative Brief<br/>(Skill: game-creative-brief)"]
+    S2A --> S2B["Step 2b: 鎖定 Art & Asset Spec<br/>(Skill: game-art-spec)"]
+    S2B --> S3["Step 3: 遊戲化 The Main Flow<br/>(grill -> spec -> tickets)"]
     S3 --> S4A["Step 4a: Path B 生成基礎資產<br/>(風格錨點 + 批量提示詞)"]
     S4A --> S4B["Step 4b: 資產自動預處理與 QA<br/>(Skill: game-asset-pipeline)"]
     S4B --> S4C["Step 4c: Vertical Slice 融合驗收<br/>(1 場景 + 光影/後處理 + 調參)"]
@@ -208,7 +209,8 @@ Avoid: photorealistic micro-noise, thin fragile wires/hairs, baked dark cast sha
 | 階段 | 對應 Skill | 輸入 | 核心產出 |
 | :--- | :--- | :--- | :--- |
 | Step 1 玩法原型 | `prototype` (或直接對話) | 一段玩法概念 | 可拋棄的極簡灰盒原型 |
-| Step 2 視覺合約 | **`game-art-spec`** | 原型結論 + 參考圖(可選) | `docs/ART_ASSET_SPEC.md` (含色盤, 管線參數, Path B 定制提示詞) |
-| Step 3 工程規劃 | `grill-with-docs` -> `to-spec` -> `to-tickets` | `docs/ART_ASSET_SPEC.md` + 玩法想法 | 解耦架構 Spec, ADR, 垂直切片優先的 Tickets |
+| Step 2a 題材與節奏 | **`game-creative-brief`** | 玩法概念 / 原型結論 | `docs/GAME_BRIEF.md` (題材, 世界觀, 玩法節奏, 視覺顆粒度, 核心主體清單) |
+| Step 2b 視覺合約 | **`game-art-spec`** | `docs/GAME_BRIEF.md` + 參考圖(可選) | `docs/ART_ASSET_SPEC.md` (含色盤, 管線參數, Path B 定制提示詞) |
+| Step 3 工程規劃 | `grill-with-docs` -> `to-spec` -> `to-tickets` | `docs/GAME_BRIEF.md` + `docs/ART_ASSET_SPEC.md` | 解耦架構 Spec, ADR, 垂直切片優先的 Tickets |
 | Step 4 資產清洗 | **`game-asset-pipeline`** | `docs/ART_ASSET_SPEC.md` + `assets/raw/` | 冪等處理腳本, `assets/processed/`, `asset-manifest.json`, `qa/contact-sheet.png` |
 | Step 4-5 實現 | `implement` / `tdd` | Tickets + `asset-manifest.json` | 垂直切片與持續擴展的遊戲版本 |

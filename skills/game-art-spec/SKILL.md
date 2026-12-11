@@ -21,7 +21,10 @@ Format every round like `grilling`, wording each question so "yes" accepts your 
 ➡️ <your concrete recommended answer>
 ```
 
-Inspect environment facts before asking: if the user supplies reference screenshots, read them via `read_file` to extract actual palette hexes, camera angle, lighting, and density; if a prototype or codebase exists, inspect its engine/renderer silently first. Never ask the user for facts already visible in files or images.
+Inspect environment facts before asking:
+- First check for `docs/GAME_BRIEF.md` (produced by `game-creative-brief`). If present, read it and inherit its Theme, Setting, Gameplay Pace, Scope Tier, Visual Granularity, and Vertical Slice Cast directly — never re-ask settled facts, and derive palette, camera, lighting, and roster entries from it.
+- If `docs/GAME_BRIEF.md` is missing, offer to run `game-creative-brief` first (recommended when theme/pace are not yet locked), or capture a 1-sentence theme + gameplay pace anchor in Round 1 before choosing palette and roster.
+- If the user supplies reference screenshots, read them via `read_file` to extract actual palette hexes, camera angle, lighting, and density; if a prototype or codebase exists, inspect its engine/renderer silently first. Never ask the user for facts already visible in files or images.
 
 ## The Art & Asset Design Tree
 
